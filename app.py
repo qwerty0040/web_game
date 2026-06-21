@@ -26,59 +26,86 @@ def game():
             attempts = 0
 
     return f"""
-    <html>
-    <head>
-        <title>Угадай число</title>
-        <style>
-            body {{
-                background: #1e1e1e;
-                color: white;
-                font-family: Arial;
-                text-align: center;
-                margin-top: 100px;
-            }}
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-            input {{
-                padding: 10px;
-                font-size: 18px;
-                border-radius: 8px;
-                border: none;
-            }}
+<title>Угадай число</title>
 
-            button {{
-                padding: 10px 20px;
-                font-size: 18px;
-                margin-left: 10px;
-                background: #4CAF50;
-                color: white;
-                border: none;
-                border-radius: 8px;
-                cursor: pointer;
-            }}
+<style>
+body {{
+    margin: 0;
+    font-family: Arial;
+    background: #1e1e1e;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}}
 
-            button:hover {{
-                background: #45a049;
-            }}
+.container {{
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+}}
 
-            .msg {{
-                margin: 20px;
-                font-size: 22px;
-            }}
-        </style>
-    </head>
+h1 {{
+    font-size: 28px;
+}}
 
-    <body>
-        <h1>🎮 Угадай число</h1>
+input {{
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+    margin-top: 10px;
+}}
 
-        <div class="msg">{message}</div>
+button {{
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    margin-top: 10px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 10px;
+}}
 
-        <form method="POST">
-            <input name="guess" type="number" placeholder="1-10" />
-            <button type="submit">Проверить</button>
-        </form>
-    </body>
-    </html>
-    """
+button:active {{
+    transform: scale(0.98);
+}}
+
+.msg {{
+    margin-top: 20px;
+    font-size: 20px;
+    min-height: 30px;
+}}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎮 Угадай число</h1>
+
+<div class="msg">{message}</div>
+
+<form method="POST">
+    <input name="guess" type="number" placeholder="Введите число" required>
+    <button type="submit">Проверить</button>
+</form>
+
+</div>
+
+</body>
+</html>
+"""
 
 
 if __name__ == "__main__":
